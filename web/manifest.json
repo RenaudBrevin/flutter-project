@@ -1,11 +1,11 @@
 {
-    "name": "flutter_application_1",
-    "short_name": "flutter_application_1",
+    "name": "Super Boutique - Flutter",
+    "short_name": "SuperBoutiqueFlutter",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#6366F1",
+    "theme_color": "#6366F1",
+    "description": "Application e-commerce moderne avec authentification Firebase",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

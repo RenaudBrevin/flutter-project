@@ -1,5 +1,5 @@
-name: flutter_application_1
-description: "A new Flutter project."
+name: shop_flutter
+description: "Petite boutique sympatique pour vendre des produits que vous ne recevrez jamais ! (achete tqt)"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -34,6 +34,29 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  
+  # Firebase
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  
+  # State Management
+  provider: ^6.1.2
+  
+  # HTTP requests
+  http: ^1.2.2
+  
+  # Local storage
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.2
+  
+  # UI Components
+  cached_network_image: ^3.4.1
+  
+  # Platform specific features
+  share_plus: ^10.1.1
+  
+  # Navigation
+  go_router: ^14.6.1
 
 dev_dependencies:
   flutter_test:
