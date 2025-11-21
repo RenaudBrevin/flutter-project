@@ -202,6 +202,55 @@ class _RegisterPageState extends State<RegisterPage> {
                                         ),
                                 ),
                               ),
+                              const SizedBox(height: 16),
+                              Row(
+                                children: [
+                                  Expanded(child: Divider(color: Colors.grey[300])),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                                    child: Text(
+                                      'ou',
+                                      style: TextStyle(color: Colors.grey[600]),
+                                    ),
+                                  ),
+                                  Expanded(child: Divider(color: Colors.grey[300])),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              SizedBox(
+                                width: double.infinity,
+                                height: 56,
+                                child: OutlinedButton.icon(
+                                  onPressed: authViewModel.isLoading ? null : _handleGoogleSignIn,
+                                  style: OutlinedButton.styleFrom(
+                                    side: BorderSide(color: Colors.grey[300]!),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                  ),
+                                  icon: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: const BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Colors.white,
+                                    ),
+                                    child: const Icon(
+                                      Icons.g_mobiledata,
+                                      size: 20,
+                                      color: Colors.blue,
+                                    ),
+                                  ),
+                                  label: Text(
+                                    'Continuer avec Google',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.grey[700],
+                                    ),
+                                  ),
+                                ),
+                              ),
                               const SizedBox(height: 28),
 
                               Column(
@@ -248,7 +297,16 @@ class _RegisterPageState extends State<RegisterPage> {
     );
 
     if (success && mounted) {
-      context.go('/products');
+      context.go('/home');
+    }
+  }
+
+  void _handleGoogleSignIn() async {
+    final authViewModel = context.read<AuthViewModel>();
+    final success = await authViewModel.signInWithGoogle();
+
+    if (success && mounted) {
+      context.go('/home');
     }
   }
 }

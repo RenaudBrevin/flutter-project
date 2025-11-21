@@ -64,6 +64,21 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
+  Future<bool> signInWithGoogle() async {
+    _setLoading(true);
+    _clearError();
+
+    try {
+      await _authService.signInWithGoogle();
+      return true;
+    } catch (error) {
+      _setError(error.toString());
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
   Future<void> signOut() async {
     _setLoading(true);
     try {

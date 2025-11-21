@@ -15,12 +15,17 @@ import '../viewmodels/auth_viewmodel.dart';
 class AppRouter {
   static GoRouter createRouter() {
     return GoRouter(
-      initialLocation: '/home',
+      initialLocation: '/',
       redirect: (context, state) {
         final authViewModel = Provider.of<AuthViewModel>(context, listen: false);
         final isLoggedIn = authViewModel.isLoggedIn;
         final isLoggingIn = state.matchedLocation == '/login' || 
                             state.matchedLocation == '/register';
+
+        // Rediriger la route racine vers /home
+        if (state.matchedLocation == '/') {
+          return isLoggedIn ? '/home' : '/login';
+        }
 
         if (!isLoggedIn && !isLoggingIn) {
           return '/login';
@@ -33,6 +38,10 @@ class AppRouter {
         return null;
       },
       routes: [
+        GoRoute(
+          path: '/',
+          redirect: (context, state) => '/home',
+        ),
         GoRoute(
           path: '/login',
           name: 'login',
